@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typson - Quote Mode</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-weight: bold; color: #38bdf8; font-size: 1.3rem; }
+    nav a { margin-left: 1.2rem; text-decoration: none; color: #f1f5f9; }
+    nav a:hover { color: #38bdf8; }
+
+    main {
+      flex: 1;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 { color: #38bdf8; margin-bottom: 1rem; }
+    p { color: #cbd5e1; }
+
+    .drill-box {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #1e293b;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 700px;
+    }
+
+    #textDisplay {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      min-height: 3rem;
+    }
+
+    #textDisplay span.correct { color: #22c55e; }
+    #textDisplay span.incorrect { color: #ef4444; }
+
+    #textInput {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    .stats {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #facc15;
+    }
+
+    .results {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #0f172a;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .btn {
+      margin: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn:hover {
+      background: #0ea5e9;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #1e293b;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Typson</div>
+     <nav>
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lesson</a>
+      <a href="practice.html">Practice Test</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>📚 Quote Mode</h1>
+    <p>Type famous quotes accurately — punctuation and all!</p>
+
+    <div class="drill-box">
+      <div id="textDisplay"></div>
+      <input type="text" id="textInput" placeholder="Start typing here..." disabled>
+      <div class="stats">
+        Accuracy: <span id="accuracy">100%</span> | WPM: <span id="wpm">0</span>
+      </div>
+    </div>
+
+    <div class="results" id="resultsBox">
+      <h2>🎉 Well Done!</h2>
+      <p>Your Accuracy: <span id="finalAcc">0%</span></p>
+      <p>Your WPM: <span id="finalWpm">0</span></p>
+      <button class="btn" onclick="window.location.reload()">Retry</button>
+      <button class="btn" onclick="window.location.href='../practice.html'">Back to Hub</button>
+    </div>
+
+    <button class="btn" id="startBtn">Start Quote</button>
+  </main>
+
+  <footer>
+    © 2025 Typson. All rights reserved.
+  </footer>
+
+  <script>
+    const textDisplay = document.getElementById("textDisplay");
+    const textInput = document.getElementById("textInput");
+    const accuracyEl = document.getElementById("accuracy");
+    const wpmEl = document.getElementById("wpm");
+    const resultsBox = document.getElementById("resultsBox");
+    const finalAcc = document.getElementById("finalAcc");
+    const finalWpm = document.getElementById("finalWpm");
+    const startBtn = document.getElementById("startBtn");
+
+    const quotes = [
+      "The only limit to our realization of tomorrow is our doubts of today.",
+      "In the middle of every difficulty lies opportunity.",
+      "Do not wait to strike till the iron is hot, but make it hot by striking.",
+      "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+      "Happiness depends upon ourselves."
+    ];
+
+    let targetText = "";
+    let typedChars, correctChars, startTime, finished;
+
+    startBtn.addEventListener("click", () => {
+      targetText = quotes[Math.floor(Math.random() * quotes.length)];
+      textDisplay.innerHTML = targetText.split("").map(c => `<span>${c}</span>`).join("");
+      textInput.value = "";
+      textInput.disabled = false;
+      textInput.focus();
+      typedChars = 0;
+      correctChars = 0;
+      finished = false;
+      accuracyEl.textContent = "100%";
+      wpmEl.textContent = "0";
+      resultsBox.style.display = "none";
+      startTime = new Date();
+    });
+
+    textInput.addEventListener("input", () => {
+      if (finished) return;
+
+      const input = textInput.value.split("");
+      const spans = textDisplay.querySelectorAll("span");
+
+      typedChars = input.length;
+      correctChars = 0;
+
+      input.forEach((char, i) => {
+        if (spans[i]) {
+          if (char === spans[i].textContent) {
+            spans[i].classList.add("correct");
+            spans[i].classList.remove("incorrect");
+            correctChars++;
+          } else {
+            spans[i].classList.add("incorrect");
+            spans[i].classList.remove("correct");
+          }
+        }
+      });
+
+      // accuracy
+      let acc = typedChars > 0 ? (correctChars / typedChars) * 100 : 100;
+      accuracyEl.textContent = acc.toFixed(0) + "%";
+
+      // wpm
+      const elapsed = (new Date() - startTime) / 1000 / 60; // minutes
+      const wordsTyped = typedChars / 5;
+      const wpm = elapsed > 0 ? (wordsTyped / elapsed) : 0;
+      wpmEl.textContent = Math.round(wpm);
+
+      // check finish
+      if (typedChars >= targetText.length) {
+        finished = true;
+        endGame(acc, wpm);
+      }
+    });
+
+    function endGame(acc, wpm) {
+      textInput.disabled = true;
+      resultsBox.style.display = "block";
+      finalAcc.textContent = acc.toFixed(0) + "%";
+      finalWpm.textContent = Math.round(wpm);
+    }
+  </script>
+</body>
+</html>

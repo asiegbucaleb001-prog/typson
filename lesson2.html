@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typson - Lesson 2: Home Row Practice</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-weight: bold; color: #38bdf8; font-size: 1.3rem; }
+    nav a { margin-left: 1.2rem; text-decoration: none; color: #f1f5f9; }
+    nav a:hover { color: #38bdf8; }
+
+    main {
+      flex: 1;
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 { color: #38bdf8; margin-bottom: 0.5rem; }
+    p { color: #cbd5e1; line-height: 1.6; }
+
+    .drill-box {
+      margin: 2rem auto;
+      padding: 1.5rem;
+      background: #1e293b;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    #textDisplay {
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      min-height: 2rem;
+    }
+
+    #textDisplay span.correct { color: #22c55e; }
+    #textDisplay span.incorrect { color: #ef4444; }
+
+    #textInput {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      text-align: center;
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    .stats {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #facc15;
+    }
+
+    .btn {
+      margin: 1rem 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn:hover { background: #0ea5e9; transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #1e293b;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Typson</div>
+        <nav>
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lesson</a>
+      <a href="practice.html">Practice Test</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Lesson 2: Home Row Practice</h1>
+    <p>Type the sequences below using only your <b>home row keys</b>: A S D F J K L ;</p>
+
+    <div class="drill-box">
+      <div id="textDisplay"></div>
+      <input type="text" id="textInput" placeholder="Start typing here..." autofocus>
+      <div class="stats">
+        Accuracy: <span id="accuracy">100%</span> | WPM: <span id="wpm">0</span>
+      </div>
+    </div>
+
+    <button class="btn" onclick="startLesson()">Retry</button>
+    <button class="btn" onclick="nextLesson()">Next Lesson →</button>
+  </main>
+
+  <footer>
+    © 2025 Typson. All rights reserved.
+  </footer>
+
+  <script>
+    const textDisplay = document.getElementById("textDisplay");
+    const textInput = document.getElementById("textInput");
+    const accuracyEl = document.getElementById("accuracy");
+    const wpmEl = document.getElementById("wpm");
+
+    const homeKeys = ["a","s","d","f","j","k","l",";"];
+    let targetText = "";
+    let startTime;
+    let typedChars = 0, correctChars = 0;
+
+    function generateText(length = 20) {
+      let result = "";
+      for (let i = 0; i < length; i++) {
+        result += homeKeys[Math.floor(Math.random() * homeKeys.length)];
+      }
+      return result;
+    }
+
+    function startLesson() {
+      targetText = generateText();
+      textDisplay.innerHTML = targetText.split("").map(c => `<span>${c}</span>`).join("");
+      textInput.value = "";
+      startTime = null;
+      typedChars = 0;
+      correctChars = 0;
+      accuracyEl.textContent = "100%";
+      wpmEl.textContent = "0";
+    }
+
+    textInput.addEventListener("input", () => {
+      const input = textInput.value.split("");
+      const spans = textDisplay.querySelectorAll("span");
+
+      if (!startTime) startTime = new Date();
+
+      typedChars = input.length;
+      correctChars = 0;
+
+      input.forEach((char, i) => {
+        if (spans[i]) {
+          if (char === spans[i].textContent) {
+            spans[i].classList.add("correct");
+            spans[i].classList.remove("incorrect");
+            correctChars++;
+          } else {
+            spans[i].classList.add("incorrect");
+            spans[i].classList.remove("correct");
+          }
+        }
+      });
+
+      // accuracy
+      let acc = typedChars > 0 ? (correctChars / typedChars) * 100 : 100;
+      accuracyEl.textContent = acc.toFixed(0) + "%";
+
+      // WPM calculation
+      const elapsed = (new Date() - startTime) / 1000 / 60; // minutes
+      const words = typedChars / 5;
+      const wpm = elapsed > 0 ? (words / elapsed) : 0;
+      wpmEl.textContent = Math.round(wpm);
+    });
+
+    function nextLesson() {
+      window.location.href = "lesson3.html";
+    }
+
+    // Start on load
+    startLesson();
+  </script>
+</body>
+</html>

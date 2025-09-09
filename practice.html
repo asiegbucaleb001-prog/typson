@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typson - Practice Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-weight: bold; color: #38bdf8; font-size: 1.3rem; }
+    nav a { margin-left: 1.2rem; text-decoration: none; color: #f1f5f9; }
+    nav a:hover { color: #38bdf8; }
+
+    main {
+      flex: 1;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 { color: #38bdf8; margin-bottom: 1rem; }
+
+    /* Carousel container */
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Game card */
+    .card {
+      flex: 0 0 80%;
+      max-width: 400px;
+      background: #1e293b;
+      border-radius: 15px;
+      padding: 2rem;
+      scroll-snap-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      color: #facc15;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn:hover {
+      background: #0ea5e9;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #1e293b;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Typson</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lesson</a>
+      <a href="practice.html">Practice Test</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>🎮 Practice Hub</h1>
+    <p>Choose a practice mode and level up your typing skills!</p>
+
+    <div class="carousel">
+      <!-- Card 1 -->
+      <div class="card">
+        <h2>⏱️ Time Challenge</h2>
+        <p>Type as much as you can before the time runs out. 30s, 1m, or 2m!</p>
+        <button class="btn" onclick="location.href='time.html'">Play</button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <h2>🏃 Word Sprint</h2>
+        <p>50 random words. Stopwatch starts when you begin — how fast can you finish?</p>
+        <button class="btn" onclick="location.href='sprint.html'">Play</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <h2>🎯 Accuracy Master</h2>
+        <p>Every mistake costs you points. Slow down, focus, and type precisely.</p>
+        <button class="btn" onclick="location.href='accuracy.html'">Play</button>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <h2>📚 Quote Mode</h2>
+        <p>Practice typing famous quotes and passages with punctuation and flow.</p>
+        <button class="btn" onclick="location.href='quotes.html'">Play</button>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <h2>🔥 Survival Mode</h2>
+        <p>Words fall down the screen — type them before they reach the bottom!</p>
+        <button class="btn" onclick="location.href='survival.html'">Play</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Typson. All rights reserved.
+  </footer>
+
+</body>
+</html>

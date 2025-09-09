@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typson - Master Your Typing</title>
+  <style>
+    /* Reset & fonts */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #38bdf8;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    main h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #f8fafc;
+    }
+
+
+    #typing-text {
+  display: inline-block;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #38bdf8;
+  border-right: 3px solid #38bdf8;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+  0% { border-color: #38bdf8; }
+  50% { border-color: transparent; }
+  100% { border-color: #38bdf8; }
+}
+
+    main p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+      color: #cbd5e1;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: #0ea5e9;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #38bdf8;
+      border: 2px solid #38bdf8;
+    }
+
+    .btn-outline:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Typson</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="lessons.html">Lesson</a>
+      <a href="practice.html">Practice Tests</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 id="typing-text"></h1>
+    <p>Typson helps you improve your speed and accuracy with step-by-step lessons and practice tests. 
+       Learn, practice, and track your progress — all in one place.</p>
+    <div class="btn-group">
+      <button onclick="window.location.href='lessons.html'" class="btn btn-primary">Start Training</button>
+      <button onclick="window.location.href='practice.html'" class="btn btn-outline">Take a Test</button>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Typson. All rights reserved.
+  </footer>
+
+ <script>
+  const text = "Master Your Typing Skills with Typson";
+  const typingText = document.getElementById("typing-text");
+
+  let i = 0;
+  function typeEffect() {
+    if (i < text.length) {
+      typingText.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeEffect, 100); // typing speed
+    }
+  }
+
+  window.onload = typeEffect;
+</script>
+
+
+</body>
+</html>

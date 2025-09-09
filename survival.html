@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typson - Survival Mode</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Nav bar */
+    header {
+      background: #1e293b;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-weight: bold; color: #38bdf8; font-size: 1.3rem; }
+    nav a { margin-left: 1.2rem; text-decoration: none; color: #f1f5f9; }
+    nav a:hover { color: #38bdf8; }
+
+    main {
+      flex: 1;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    h1 { color: #38bdf8; margin-bottom: 0.5rem; }
+
+    .game-area {
+      position: relative;
+      width: 90%;
+      max-width: 600px;
+      height: 400px;
+      background: #1e293b;
+      border-radius: 10px;
+      margin: 1.5rem auto;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+    }
+
+    .word {
+      position: absolute;
+      font-size: 1.2rem;
+      background: #38bdf8;
+      color: #0f172a;
+      padding: 0.3rem 0.6rem;
+      border-radius: 5px;
+      box-shadow: 0 0 8px rgba(56,189,248,0.5);
+    }
+
+    #textInput {
+      width: 60%;
+      padding: 0.8rem;
+      font-size: 1rem;
+      margin-top: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #0f172a;
+      color: #f1f5f9;
+      text-align: center;
+    }
+
+    .stats {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #facc15;
+    }
+
+    .controls {
+      margin-top: 1.2rem;
+    }
+
+    .btn {
+      margin: 0.4rem;
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: #0ea5e9; transform: scale(1.05); }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #1e293b;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">Typson</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lesson</a>
+      <a href="practice.html">Practice Test</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>🔥 Survival Mode</h1>
+    <p>Type the falling words before they hit the bottom!</p>
+
+    <div class="game-area" id="gameArea"></div>
+
+    <input type="text" id="textInput" placeholder="Type here..." disabled>
+    
+    <div class="stats">
+      Score: <span id="score">0</span> | Missed: <span id="missed">0</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="startBtn">Start Game</button>
+      <button class="btn" id="pauseBtn" disabled>Pause</button>
+      <button class="btn" id="resumeBtn" disabled>Resume</button>
+      <button class="btn" onclick="window.location.href='../practice.html'">Back to Hub</button>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Typson. All rights reserved.
+  </footer>
+
+  <script>
+    const gameArea = document.getElementById("gameArea");
+    const textInput = document.getElementById("textInput");
+    const scoreEl = document.getElementById("score");
+    const missedEl = document.getElementById("missed");
+    const startBtn = document.getElementById("startBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+
+    const words = ["code","keyboard","speed","focus","typson","game","learn","skill","practice","flow","train","fast","type"];
+    let activeWords = [];
+    let score = 0, missed = 0;
+    let gameRunning = false, paused = false;
+    let spawnInterval, fallInterval;
+
+    startBtn.addEventListener("click", startGame);
+    pauseBtn.addEventListener("click", pauseGame);
+    resumeBtn.addEventListener("click", resumeGame);
+
+    function startGame() {
+      resetGame();
+      gameRunning = true;
+      textInput.disabled = false;
+      textInput.value = "";
+      textInput.focus();
+
+      spawnInterval = setInterval(spawnWord, 1500);
+      fallInterval = setInterval(moveWords, 50);
+
+      startBtn.disabled = true;
+      pauseBtn.disabled = false;
+      resumeBtn.disabled = true;
+    }
+
+    function resetGame() {
+      score = 0; missed = 0;
+      scoreEl.textContent = 0;
+      missedEl.textContent = 0;
+      activeWords.forEach(w => gameArea.removeChild(w.el));
+      activeWords = [];
+    }
+
+    function spawnWord() {
+      if (!gameRunning || paused) return;
+      const word = words[Math.floor(Math.random() * words.length)];
+      const wordEl = document.createElement("div");
+      wordEl.textContent = word;
+      wordEl.className = "word";
+      wordEl.style.left = Math.random() * 80 + "%";
+      wordEl.style.top = "0px";
+      gameArea.appendChild(wordEl);
+      activeWords.push({ word, el: wordEl, top: 0, speed: 1 + Math.random() * 2 });
+    }
+
+    function moveWords() {
+      if (!gameRunning || paused) return;
+      activeWords.forEach((w, i) => {
+        w.top += w.speed;
+        w.el.style.top = w.top + "px";
+        if (w.top > 370) {
+          if (gameArea.contains(w.el)) gameArea.removeChild(w.el);
+          activeWords.splice(i, 1);
+          missed++;
+          missedEl.textContent = missed;
+          if (missed >= 5) endGame();
+        }
+      });
+    }
+
+    textInput.addEventListener("input", () => {
+      if (!gameRunning || paused) return;
+      const val = textInput.value.trim();
+      const match = activeWords.find(w => w.word === val);
+      if (match) {
+        gameArea.removeChild(match.el);
+        activeWords = activeWords.filter(w => w !== match);
+        score++;
+        scoreEl.textContent = score;
+        textInput.value = "";
+      }
+    });
+
+    function pauseGame() {
+      paused = true;
+      pauseBtn.disabled = true;
+      resumeBtn.disabled = false;
+    }
+
+    function resumeGame() {
+      paused = false;
+      pauseBtn.disabled = false;
+      resumeBtn.disabled = true;
+    }
+
+    function endGame() {
+      gameRunning = false;
+      clearInterval(spawnInterval);
+      clearInterval(fallInterval);
+      textInput.disabled = true;
+      alert("Game Over! Your score: " + score);
+      startBtn.disabled = false;
+      pauseBtn.disabled = true;
+      resumeBtn.disabled = true;
+    }
+  </script>
+</body>
+</html>

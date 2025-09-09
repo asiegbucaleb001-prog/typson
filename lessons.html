@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typson - Lesson 1: Finger Placement</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-weight: bold; color: #38bdf8; font-size: 1.3rem; }
+    nav a { margin-left: 1.2rem; text-decoration: none; color: #f1f5f9; }
+    nav a:hover { color: #38bdf8; }
+
+    main {
+      flex: 1;
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 { margin-bottom: 0.5rem; color: #38bdf8; }
+    h2 { margin: 1.5rem 0 1rem; color: #f8fafc; }
+    p { color: #cbd5e1; line-height: 1.6; margin-bottom: 1rem; }
+
+    /* Keyboard layout */
+    .keyboard {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      justify-content: center;
+      margin: 2rem auto;
+      max-width: 700px;
+    }
+
+    .key {
+      padding: 0.7rem;
+      border-radius: 6px;
+      background: #1e293b;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .pink { background: #ec4899; }
+    .green { background: #22c55e; }
+    .yellow { background: #eab308; }
+    .orange { background: #f97316; }
+    .blue { background: #3b82f6; }
+    .purple { background: #a855f7; }
+
+    /* Add this inside your <style> */
+.space {
+  grid-column: span 10; /* make spacebar stretch across entire row */
+  padding: 0.8rem;
+  border-radius: 6px;
+  background: #475569; /* neutral gray */
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #f1f5f9;
+}
+
+
+    /* Button */
+    .btn {
+      margin-top: 2rem;
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn:hover { background: #0ea5e9; transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #1e293b;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Typson</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="lessons.html">Lesson</a>
+      <a href="practice.html">Practice Test</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Lesson 1: Finger Placement</h1>
+    <p>Welcome to your first typing lesson! 🎉</p>
+    <p>Place your fingers on the <b>home row</b>:  
+      <b>A S D F</b> (left hand) and <b>J K L ;</b> (right hand).  
+      Your thumbs rest on the <b>spacebar</b>.  
+      Notice the small bumps on the <b>F</b> and <b>J</b> keys — these help you find your position without looking.</p>
+
+    <h2>Keyboard Layout</h2>
+    <div class="keyboard">
+      <div class="key pink">Q</div><div class="key pink">W</div><div class="key green">E</div><div class="key yellow">R</div><div class="key orange">T</div>
+      <div class="key blue">Y</div><div class="key purple">U</div><div class="key green">I</div><div class="key yellow">O</div><div class="key orange">P</div>
+
+      <div class="key pink">A</div><div class="key pink">S</div><div class="key green">D</div><div class="key yellow">F</div><div class="key orange">G</div>
+      <div class="key blue">H</div><div class="key purple">J</div><div class="key green">K</div><div class="key yellow">L</div><div class="key orange">;</div>
+
+      <div class="key pink">Z</div><div class="key pink">X</div><div class="key green">C</div><div class="key yellow">V</div><div class="key orange">B</div>
+      <div class="key blue">N</div><div class="key purple">M</div><div class="key green">,</div><div class="key yellow">.</div><div class="key orange">/</div>
+      <div class="key space">Space</div>
+    </div>
+
+    <p><b>Finger Colors:</b>  
+      <span class="pink">Left Pinkie</span> | 
+      <span class="green">Left Middle</span> | 
+      <span class="yellow">Left Index</span> | 
+      <span class="orange">Right Index</span> | 
+      <span class="blue">Right Middle</span> | 
+      <span class="purple">Right Pinkie</span>
+    </p>
+
+    <button class="btn" onclick="nextLesson()">Next Lesson →</button>
+  </main>
+
+  <footer>
+    © 2025 Typson. All rights reserved.
+  </footer>
+
+  <script>
+    function nextLesson() {
+      window.location.href = "lesson2.html";
+    }
+  </script>
+</body>
+</html>
